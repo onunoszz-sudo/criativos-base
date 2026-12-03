@@ -82,3 +82,30 @@ python -I scripts/conferir_takes.py <pasta_takes> --falas falas.json --refs <pas
 - Voz: distância do espectro médio de cada take contra os outros do mesmo vídeo; o take que fica bem
   acima dos demais soa como "outra voz". Sotaque não aparece nessa medida: pedir para o usuário ouvir.
 - Folha de 8 quadros por take, um take por linha, para ver mão, roupa e tatuagem.
+
+## Voz, sotaque e revisão de vídeo com avatar de IA
+Com avatar falando, a voz e o sotaque variam entre takes e o ouvido só nota depois de postado.
+Medir antes de montar:
+- **Tom por take:** f0 mediano de cada take; fora de ±12% da mediana do vídeo (ou do alvo do avatar) =
+  regerar. **Nunca** corrigir tom por software (pitch shift deixa a voz robótica). Diferença pequena
+  (~1,5 semitom) aceita.
+- **Sotaque:** `python scripts/conferir_sotaque.py take.mp4|pasta` (SpeechBrain CommonAccent, 16
+  sotaques; passa se o top for US/Canadá e P(americano) ≥ 0,15, calibrado de ouvido em 18 takes). O
+  classificador **não tem categoria espanhol/latino** e não mede timbre: onde isso importa, ouvir.
+- **Volume por take** (LUFS) e piso de ruído: nivelar na mediana (`edicao-de-video`), nunca somar
+  "cama de ruído". Ambiente igual em todos os takes: um take "seco" soa como outra voz.
+- **Imagem de referência com cara de celular:** `python -I scripts/look_celular.py imagem.jpg` reprova
+  saturação > 55 ou tom quente > 20; conferir no olho fundo nítido, pele com textura, ângulo de celular.
+- **Vídeo montado:** `python scripts/revisar.py video.mp4 [--roteiro txt] [--data N] [--hz alvo]
+  [--hook s]` mede roteiro × transcrição palavra por palavra, número de data, Hz e sotaque por janela de
+  15 s, pausas (> 1,6 s), volume e fundo, e gera folhas de quadros (hook, vídeo, rosto × referência).
+  `scripts/folhas_robo.py video.mp4 --hook 6` gera o hook a **6 fps**, que é a taxa em que o glitch de
+  objeto (tampa que muda, pote que abre sozinho, nota que flutua) aparece; a 1 fps não.
+- **Duas revisões** antes de ir para a fila: o script e um revisor separado que passa o checklist de
+  defeitos já vistos. Toda correção nova do dono vira item do checklist na hora, com gravidade
+  (reprova / corrige na edição / só anota).
+- **Defeitos que quase passaram:** palavra repetida no fim (o Whisper engole a repetição: última
+  palavra > 0,6 s ou dois picos de energia), rosto de outro avatar na imagem de cena, contagem errada de
+  número falado ("two, two, two" virou "two" quatro vezes), tom local do take diferente da base.
+- **Casos reprovados** valem ouro: guardar uma cópia leve com o motivo antes de corrigir; vira gabarito
+  para testar o revisor (e, se usar modelo por API, para comparar modelos).

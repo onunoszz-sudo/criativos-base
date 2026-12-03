@@ -23,6 +23,10 @@ receita, preenche o JSON e roda os scripts da pasta `scripts/`.
 | `scripts/montar.py receita.json` | vídeo a partir de cenas com fala: corta silêncio, zoom, música por bloco, legenda, faixa, cartão, velocidade |
 | `scripts/estado.py PASTA status` | onde cada vídeo está (etapas, pendências, créditos); `lote` resume a pasta do dia |
 | `scripts/cartao_final.py fundo.jpg saida.png 720 1280 cartao.json` | só o cartão final (o `montar.py` já chama) |
+| `scripts/nivelar_lufs.py pasta_takes pasta_saida` | leva o LUFS de cada take de fala à mediana dos takes (só o áudio é recodificado) |
+| `scripts/rebaixar_ambiente.py saida take1.mp4 …` | takes com ruído de fundo alto (carro, estrada): separa voz e ambiente (demucs) e deixa o ambiente a no máximo voz − 12 LU; a voz não é tocada |
+| `scripts/cama_continua.py original montado take ini fim dur_novo saida` | troca um trecho falado de vídeo pronto mantendo a música contínua |
+| `scripts/trocar_headline.py base.mp4 titulo.png x0 y0 x1 y1 fim saida.mp4` | troca a headline queimada de um vídeo pronto, sem regerar nada |
 
 O cabeçalho de cada script documenta todos os campos da receita.
 
@@ -124,3 +128,22 @@ O script do formato ajusta cada camada para bater no alvo e mostra o ganho aplic
 - Legenda das falas na linha do olhar, logo abaixo do queixo (medir num quadro real; muda com o
   enquadramento). Headline no topo durante o gancho, sem cobrir a ação.
 - Nivelar o volume de cada take na mediana dos outros antes de montar (take mais alto soa como outra voz).
+
+## Ajustar um vídeo pronto sem remontar
+- **Trocar um trecho falado** (ex.: as datas de um repost): recortar o take novo do início até o fim
+  real da fala mais ~0,3 s, igualar o volume ao do trecho antigo e emendar com fade de ~60 ms, deixando
+  o resto do original intacto. **Não esticar a música do trecho antigo** para caber no take novo
+  (a partir de ~20% mais longo o ritmo quebra e a música parece "parar"): usar `cama_continua.py`, que
+  separa voz e música do original inteiro, troca só a voz e mantém a música contínua do início ao fim.
+- **Quadro inicial do take novo** = quadro original com só a faixa da legenda limpa; geradores de
+  imagem "desespelham" placas e textos.
+- **Nenhum corte antes de a palavra terminar** (emenda de take, troca de trecho, virada gancho → fala,
+  corte de repetição). Medir o envelope de áudio em janelas de 20 ms nos 0,3 s antes de cada corte; se a
+  voz ainda está acima do chiado, recuar o corte para depois do fim, mais ~0,1 s.
+- **Cache de transcrição:** trocou um take mantendo o nome do arquivo? Apagar a entrada dele no cache de
+  palavras, senão a montagem usa os tempos do take antigo (já sumiu uma frase inteira).
+- **Repetição:** deixar o script de montagem tirar a frase repetida sozinho e só cortar à mão se a
+  transcrição final ainda mostrar a repetição; corte manual por cima apaga a frase inteira.
+- **Música em todo vídeo** com fala: o padrão que funcionou foi a faixa entrando quando o riser acaba, com
+  fade-in de ~1 s, ~−11 dB sob a voz e o fundo medido (voz separada) em ~−26 LUFS; riser uma vez só, no
+  começo e baixo. Sem gancho, riser mais baixo e um punch-in de zoom curto junto com o estalo.

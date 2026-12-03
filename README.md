@@ -30,8 +30,8 @@ mapa-de-angulos / multiplicador (media buying)
 | `pesquisa-de-referencias` | antes de uma rodada, ou com links do mentor | fichas no swipe file: gancho, blocos, cortes, mapa de sons, níveis |
 | `roteiro-e-copy` | com a referência, o vencedor ou a casa do mapa | roteiro em blocos, ganchos de 2 linhas, passe humanizador, `falas.json`, copy |
 | `geracao-de-video-ia` | roteiro aprovado | cenas no Seedance (Dreamina) ou no Flow (modo lote), com custo aprovado antes e fala conferida |
-| `edicao-de-video` | cenas prontas | MP4 final por receita, sons de ação no quadro, estado do vídeo, caderno de aprendizados |
-| `qa-de-criativo` | antes de qualquer upload | PASSA / ATENÇÃO / NÃO PASSA: formato, primeiro quadro, áudio quebrado, volume, pronúncia, sons |
+| `edicao-de-video` | cenas prontas | MP4 final por receita, sons de ação no quadro, estado do vídeo, caderno de aprendizados; ajustes de vídeo pronto (trocar trecho com música contínua, trocar headline, nivelar volume, rebaixar ruído de ambiente) |
+| `qa-de-criativo` | antes de qualquer upload | PASSA / ATENÇÃO / NÃO PASSA: formato, primeiro quadro, áudio quebrado, volume, pronúncia, sons; voz, sotaque e glitch de vídeo com avatar de IA (revisar.py, conferir_sotaque.py, look_celular.py) |
 | `entrega-de-criativo` | vídeo aprovado | arquivo nomeado no Drive, capa, link com rastreio, anúncio pausado na Meta (com "sim") |
 
 ## Contexto de cada conta

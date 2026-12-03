@@ -130,3 +130,29 @@ Ele roda dentro da aba já logada (Claude in Chrome) e funciona com a interface 
 - Prompt de selfie: "films himself in handheld selfie mode the whole clip: one arm always extended
   holding the phone (out of frame), never lets go of the phone"; e "ACCENT LOCK" com o sotaque
   desejado em todo take de fala.
+
+## Lotes grandes no Flow (lições de nov–dez/2026)
+- **Não identificar vídeo pelo título.** O Flow dá o mesmo título a vários takes e o troca de prompt para
+  resumo; o Agente reescreve o prompt. Identificar pelo **primeiro quadro** (cada take começa na imagem
+  base) e, para falas com o mesmo quadro, pela transcrição. Quem rastreia pelo título perde o vídeo novo
+  e estoura o prazo com o vídeo já pronto: se for inevitável, cada prompt **abre** com texto único.
+- **A grade é virtual:** só ~8 tiles existem de cada vez. Em lote de mais de ~6, mandar e aprovar tudo, e
+  só depois rolar a grade baixando cada vídeo pela miniatura (não gasta crédito) e classificar os
+  arquivos (falas por transcrição, hooks por primeiro quadro).
+- **Aprovação por regra, nunca "Always approve":** número de vídeos do cartão ≤ pedido, custo total igual
+  à tabela do modelo (custo menor = duração ou resolução erradas), dentro do teto do lote e do saldo
+  (créditos do Flow + créditos de IA do plano).
+- **Parar sozinho** em CAPTCHA, "atividade incomum" ou tela desconhecida. Script injetado na página
+  (como o modo lote da seção 2b) já disparou "atividade incomum" no Flow: o driver mais seguro usa só a
+  interface, em ritmo humano. Um Chrome dedicado por conta e um único lote por Chrome.
+- **Resolução:** gerar direto em 720p; 360p + upscale perdeu qualidade e foi abandonado.
+- **Modelo:** versões antigas saem do Flow com data marcada ("Leaving …"); testar a nova com 1 take antes
+  de trocar o lote inteiro e parar se o modelo pedido não estiver na lista.
+- **Imagem do gancho só de mãos/braços:** referenciar a imagem da fala (mesma roupa, manga e tatuagem),
+  não o blueprint, senão gancho e fala parecem duas pessoas.
+- **Imagem de referência:** cara de foto de celular (luz de janela ou céu estourado, tudo em foco, cor
+  neutra, pele com textura; nunca "bokeh", "golden hour", "cinematic") e um elemento do país-alvo à
+  vista; conferir antes de gerar (`qa-de-criativo/scripts/look_celular.py`).
+- **Trava de voz e de ambiente no prompt:** perfil de pessoa concreta (idade, cidade, "conversando com um
+  amigo", lista de proibições de sotaque), meta de tom medida na base do avatar e uma frase de ambiente
+  **idêntica** em três lugares do prompt (direção criativa, ajustes técnicos e áudio).
