@@ -20,6 +20,10 @@ fácil de pronunciar e entrega junto a copy que vai no anúncio.
 2. Defina a base do roteiro: uma ficha da `pesquisa-de-referencias`, um anúncio vencedor (o
    `multiplicador-de-vencedor` diz o que não se mexe) ou uma casa do `mapa-de-angulos`.
 3. Defina duração alvo e formato (mini-novela, avatar falando, pre-hook sem fala, VSL curta).
+   - **Pre-hook sem fala:** pessoa e objeto à vista, sempre com ação em sequência (por exemplo:
+     agachar, abrir o pote, despejar rápido, deixar o pote no chão). Nunca um efeito "do nada", sem
+     quem faz e sem o objeto: sem nada que desperte curiosidade, o gancho morre (um hook assim fez
+     ~1,3 mil views). A ação principal dura 1 a 1,5 s e se encurta com corte, nunca acelerando.
 
 ## 1. Roteiro em blocos
 | Bloco | Tamanho | Papel |
